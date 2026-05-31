@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国旗与首都 · 闪卡练习</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌍 国旗与首都 · 闪卡练习</h1>
+    <p>间隔重复记忆法，轻松记住各国首都</p>
+  </header>
+
+  <nav>
+    <button data-section="quiz" class="active">练习</button>
+    <button data-section="stats">统计</button>
+  </nav>
+
+  <div id="section-quiz" class="section visible">
+    <div class="filter-bar">
+      <label for="mode-select">模式：</label>
+      <select id="mode-select">
+        <option value="name2cap">国名 → 首都</option>
+        <option value="cap2name">首都 → 国名</option>
+      </select>
+      <label for="continent-select" style="margin-left:12px">洲别：</label>
+      <select id="continent-select">
+        <option value="全部">全部</option>
+        <option value="亚洲">亚洲</option>
+        <option value="欧洲">欧洲</option>
+        <option value="非洲">非洲</option>
+        <option value="美洲">美洲</option>
+        <option value="大洋洲">大洋洲</option>
+      </select>
+    </div>
+
+    <div class="card" id="quiz-card"></div>
+
+    <div class="progress-bar" id="quiz-progress">
+      <div class="fill" style="width:0%"></div>
+    </div>
+    <div class="progress-info" id="quiz-progress-info"></div>
+  </div>
+
+  <div id="section-stats" class="section">
+    <div class="filter-bar">
+      <label for="stats-continent-select">洲别：</label>
+      <select id="stats-continent-select">
+        <option value="全部">全部</option>
+        <option value="亚洲">亚洲</option>
+        <option value="欧洲">欧洲</option>
+        <option value="非洲">非洲</option>
+        <option value="美洲">美洲</option>
+        <option value="大洋洲">大洋洲</option>
+      </select>
+    </div>
+
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <div class="pie-chart-container">
+      <h3>洲别分布</h3>
+      <canvas id="pie-canvas"></canvas>
+      <div class="legend" id="pie-legend"></div>
+    </div>
+
+    <div class="review-list">
+      <h3>卡片复习状态</h3>
+      <div id="review-list-items"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:24px">
+      <button class="reset-btn" id="reset-btn">重置所有进度</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
